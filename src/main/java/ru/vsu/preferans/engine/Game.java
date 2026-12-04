@@ -255,13 +255,8 @@ public class Game {
         ScoreCalculator.scoreDeal(players, declarerIndex, contract, whistPlayers, whists);
         addEvent("SCORE", createDealScoreMessage());
 
-        boolean allBulletsClosed = true;
-        for (Player player : players) {
-            if (player.getBullet() < settings.getBulletBarrier()) {
-                allBulletsClosed = false;
-                break;
-            }
-        }
+        boolean allBulletsClosed = players.stream()
+                .allMatch(player -> player.getBullet() >= settings.getBulletBarrier());
 
         if (allBulletsClosed || dealNumber >= settings.getMaxDeals()) {
             phase = new FinishedPhase();
